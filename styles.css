@@ -203,3 +203,223 @@ html {
     translate: 0;
   }
 }
+
+
+
+
+.github-modal {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.24s ease;
+  z-index: 10;
+}
+
+.github-modal.visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.github-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 8, 18, 0.7);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.24s ease;
+  z-index: 9;
+}
+
+.github-modal-overlay.visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.modal-content {
+  background: linear-gradient(150deg, rgba(32, 24, 56, 1), rgba(56, 36, 92, 0.96));
+  border-radius: 20px;
+  padding: 26px 24px;
+  max-width: 380px;
+  width: calc(100% - 40px);
+  border: 1px solid rgba(157, 118, 255, 0.35);
+  box-shadow: 0 24px 60px rgba(8, 6, 18, 0.75), 0 0 60px rgba(159, 118, 255, 0.3);
+  text-align: center;
+  position: relative;
+}
+
+.modal-content h2, .modal-content h3 {
+  font-family: "Press Start 2P", "Space Grotesk", sans-serif;
+  font-size: 18px;
+  color: #f9f871;
+  margin: 0 0 14px 0;
+  letter-spacing: 1.3px;
+}
+
+.modal-content p {
+  color: rgba(233, 236, 255, 0.88);
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 0 0 16px 0;
+}
+
+.github-button-wrapper {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+
+.modal-link {
+  display: inline-block;
+  padding: 10px 18px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #6c63ff, #8b5dff);
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 8px 20px rgba(129, 100, 255, 0.4);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.modal-link:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 30px rgba(129, 100, 255, 0.5);
+}
+
+/* GitHub Modal Styles */
+.github-modal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.7);
+  background: #1e293b;
+  border-radius: 8px;
+  padding: 2rem;
+  z-index: 1001;
+  max-width: 90%;
+  width: 100%;
+  max-width: 480px;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.github-modal.visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.github-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.7);
+  z-index: 1000;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease;
+}
+
+.github-modal-overlay.visible {
+  opacity: 1;
+  visibility: visible;
+}
+
+.modal-content {
+  position: relative;
+}
+
+.modal-content h3 {
+  margin-top: 0;
+  color: #f8fafc;
+  font-size: 1.5rem;
+}
+
+.modal-content p {
+  color: #cbd5e1;
+  margin-bottom: 1.5rem;
+}
+
+.github-button-wrapper {
+  margin: 1.5rem 0;
+  display: flex;
+  justify-content: center;
+}
+
+.modal-link {
+  display: inline-block;
+  color: #60a5fa;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+
+.modal-link:hover {
+  color: #3b82f6;
+  text-decoration: underline;
+}
+
+.close-modal {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  background: transparent;
+  border: none;
+  color: rgba(248, 249, 255, 0.75);
+  font-size: 24px;
+  cursor: pointer;
+  transition: transform 0.18s ease;
+}
+
+.close-modal:hover {
+  transform: scale(1.1);
+  color: #ffffff;
+}
+
+@media screen and (max-width: 520px) {
+  .container {
+    padding: 28px 20px;
+  }
+
+  .heading {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .title-block {
+    max-width: none;
+  }
+
+  .title {
+    font-size: 40px;
+  }
+
+  .info-panels {
+    grid-template-columns: 1fr;
+  }
+
+  .ai-menu {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .ai-buttons {
+    width: 100%;
+    padding: 14px 16px;
+    box-sizing: border-box;
+    margin-top: 10px;
+    margin-left: 0;
+    margin-right: 0;
+  }
+
+  .game-intro {
+    text-align: center;
+  }
+}

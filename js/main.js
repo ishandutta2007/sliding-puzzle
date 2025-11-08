@@ -6,6 +6,57 @@ function assertNonNull(msg = "Non null assertion failed") {
   throw new Error(msg)
 }
 
+// GitHub Modal State
+let githubModalShown = false;
+const githubModal = document.getElementById("github-modal");
+const githubModalOverlay = document.getElementById("github-modal-overlay");
+const closeGithubModalButton = document.getElementById("close-github-modal");
+
+// Show GitHub follow prompt
+function showGithubFollowPrompt() {
+  if (!githubModal || !githubModalOverlay || githubModalShown) return;
+  githubModal.classList.add("visible");
+  githubModalOverlay.classList.add("visible");
+  githubModal.setAttribute("aria-hidden", "false");
+  githubModalOverlay.setAttribute("aria-hidden", "false");
+  githubModalShown = true;
+}
+
+// Hide GitHub follow prompt
+function hideGithubFollowPrompt() {
+  if (!githubModal || !githubModalOverlay) return;
+  githubModal.classList.remove("visible");
+  githubModalOverlay.classList.remove("visible");
+  githubModal.setAttribute("aria-hidden", "true");
+  githubModalOverlay.setAttribute("aria-hidden", "true");
+  githubModalShown = false;
+}
+
+// Initialize modal event listeners
+function initGithubModal() {
+  if (closeGithubModalButton) {
+    closeGithubModalButton.addEventListener("click", hideGithubFollowPrompt);
+  }
+
+  if (githubModalOverlay) {
+    githubModalOverlay.addEventListener("click", hideGithubFollowPrompt);
+  }
+
+  // Close modal on Escape key
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && githubModalShown) {
+      hideGithubFollowPrompt();
+    }
+  });
+}
+
+// Initialize the modal when DOM is loaded
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initGithubModal);
+} else {
+  initGithubModal();
+}
+
 const state = (() => {
   class State {
     manualEdit = false
@@ -272,10 +323,6 @@ function getBoard(data) {
     13, 14, 15, 0,
   ])
 
-  const resetBtn = document.querySelector("#board-reset") ?? assertNonNull()
-  resetBtn.addEventListener("click", () => setBoard(defaultBoard))
-
-
   /**
    * @returns {Uint8Array}
    */
@@ -285,6 +332,15 @@ function getBoard(data) {
 
   const shuffleBtn = document.querySelector("#board-shuffle") ?? assertNonNull()
   shuffleBtn.addEventListener("click", () => setBoard(shuffle()))
+
+  // Single event handler for reset button that does both actions
+  const resetBtn = document.querySelector("#board-reset") ?? assertNonNull()
+  resetBtn.addEventListener("click", () => {
+    // Reset the board first
+    setBoard(defaultBoard);
+    // Then show the GitHub modal after a small delay
+    setTimeout(showGithubFollowPrompt, 100);
+  })
 }
 
 const worker = await (() => {
