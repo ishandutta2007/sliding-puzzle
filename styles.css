@@ -48,7 +48,7 @@ body {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  justify-content: flex-start;
   background: var(--background);
   color: var(--text-color);
   font-family: var(--font-main);
@@ -375,4 +375,36 @@ body:not(.dark-theme) .moon { opacity: 0; }
   .title {
     font-size: 1.2rem;
   }
+}
+
+@media screen and (max-width: 320px) {
+  .title {
+    font-size: 1rem;
+  }
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: var(--dark-bg);
+  padding: 0.5rem 1rem;
+  border-bottom: 1px solid var(--dark-board-bg);
+}
+
+.navbar a {
+  color: var(--dark-color);
+  text-decoration: none;
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
+  transition: background-color 0.3s;
+}
+
+.navbar a:hover {
+  background-color: var(--dark-board-bg);
+}
+
+.nav-right {
+  display: flex;
+  gap: 1rem;
 }
